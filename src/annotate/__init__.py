@@ -1,1 +1,1 @@
-from annotation import annotate
+from annotation import annotate, unpack_genome
