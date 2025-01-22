@@ -1,0 +1,27 @@
+[project]
+name = "annotate"
+version = "0.1.0"
+description = "Creates annotation file for skater"
+authors = [
+	{name = "Joshua Saltzberg", email = "joshua.saltzberg@einsteinmed.edu"},
+]
+dependencies = [
+	"numpy>=1.24.3",
+	"pandas>=1.5.2",
+	"pyyaml>=6.0",
+	"formats",
+	"loadSkater"
+]
+requires-python = ">=3.9.19"
+readme = "README.md"
+license = {text = "MIT"}
+
+[project.scripts]
+annotate = "run_annotation:main"
+
+[tool.pdm]
+distribution = false
+
+[tool.uv.sources]
+formats = {git = "ssh://git@github.com/TheRealGambleLab/skater-formats"}
+loadSkater = {git = "ssh://git@github.com/TheRealGambleLab/skater-load"}
