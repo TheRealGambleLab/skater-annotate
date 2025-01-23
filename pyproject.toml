@@ -9,8 +9,8 @@ dependencies = [
 	"numpy>=1.24.3",
 	"pandas>=1.5.2",
 	"pyyaml>=6.0",
-	"formats",
-	"loadSkater"
+	"formats@git+ssh://git@github.com/TheRealGambleLab/skater-formats",
+	"loadSkater@git+ssh://git@github.com/TheRealGambleLab/skater-load"
 ]
 requires-python = ">=3.9.19"
 readme = "README.md"
@@ -24,5 +24,5 @@ build-backend = "pdm.backend"
 distribution = false
 
 [tool.uv.sources]
-formats = {git = "ssh://git@github.com/TheRealGambleLab/skater-formats"}
-loadSkater = {git = "ssh://git@github.com/TheRealGambleLab/skater-load"}
+formats = {path = "../skater-formats"}
+loadSkater = {path = "../skater-load"}
