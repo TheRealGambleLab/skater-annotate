@@ -1,6 +1,7 @@
 import logging
 import argparse
-from src.annotate import annotate
+
+from annotate import annotate
 
 def main():
 	logger = logging.getLogger(__name__)
