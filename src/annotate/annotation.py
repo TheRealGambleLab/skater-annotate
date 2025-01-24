@@ -1,3 +1,4 @@
+import pickle
 import logging
 import numpy as np
 import pandas as pd
@@ -120,3 +121,16 @@ def unpack_genome(dataframe:pd.DataFrame) -> dict[str,GeneSimple]:
 		# Save information to genome
 		genome[gene] = GeneSimple(gene,chrom,strand,upstream,txstart,introns,txend,downstream)
 	return genome
+
+def dumpGenome(df_path:str,out_path:str) -> None:
+	logger = logging.getLogger('__main__')
+	df = pd.read_csv(df_path,sep='\t')
+	logger.debug('read dataframe')
+
+	genome = unpack_genome(df)
+	logger.debug('unpacked genome')
+
+	with open(out_path,'wb') as file:
+		pickle.dump(genome,file)
+	logger.debug('done')
+	
