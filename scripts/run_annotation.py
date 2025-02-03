@@ -28,7 +28,7 @@ def main():
 	if args.config != None:
 		with open(args.config,'r') as file:
 			config = yaml.safe_load(file)
-		annotate(config['annotation']['refFlat'],config['files']['annotation'],config['annotation']['cps_path'],config['files']['RNA-seq'],config['annotation']['use_annotated_introns'],config['annotation']['merge_cps'],config['parser']['intron']['min_reads'],config['parser']['intron']['min_length'],config['annotation']['min_intron_fraction'])
+		annotate(config['annotation']['refFlat'],config['files']['annotation'],config['annotation']['cps_path'],config['files']['RNA-seq'],config['annotation']['use_annotated_introns'],config['annotation']['merge_cps'],config['annotation']['min_reads'],config['annotation']['min_length'],config['annotation']['min_intron_fraction'])
 	else:
 		annotate(args.refFlat,args.output,args.cps,args.intron,args.use_annotated_introns,args.merge_cps,args.min_intron_reads,args.min_intron_distance,args.min_intron_fraction)
 
