@@ -1,3 +1,4 @@
+import yaml
 import pickle
 import logging
 import numpy as np
@@ -20,7 +21,7 @@ def annotate(refFlat_path:str,out_path:str,cps_path:str,intron_path:str,use_anno
 	genome,errors = genomeParse(refFlat_path)
 	logger.info('Parsed Genome')
 
-	if cps_path != '':
+	if cps_path != None:
 		logger.info('Reading CPS')
 		# Read in file of cps annotations
 		cps_dict = read_cps(cps_path)
@@ -57,7 +58,7 @@ def annotate(refFlat_path:str,out_path:str,cps_path:str,intron_path:str,use_anno
 			if g in genome.keys():
 				del genome[g]
 
-	if intron_path != '':
+	if intron_path != None:
 		logger.info('Reading introns')
 		# Iterate through each gene in the genome
 		for gene in genome.values():
