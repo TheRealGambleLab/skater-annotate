@@ -4,17 +4,19 @@ import logging
 import numpy as np
 import pandas as pd
 
+from pathlib import Path
+
 from formats import GeneSimple
 from loadSkater.bam import getReads, findIntrons
 
 from .refFlatParse import genomeParse,find_neighbor
 
-def read_cps(path:str,min_reads:int = 1):
+def read_cps(path:str|Path,min_reads:int = 1):
 	dataframe = pd.read_csv(path,sep='\t')
 	out = {c:df['PAS_pos'].to_numpy()[df['reads_count'].to_numpy()>=min_reads]for c,df in dataframe.groupby(['chromosome','strand'])}
 	return out
 
-def annotate(refFlat_path:str,out_path:str,cps_path:str,intron_path:str,use_annotated_introns:bool=False,merge_cps:bool=False,min_intron_reads:int=2,min_intron_distance:int=50,min_intron_fraction:float=0.05,max_cps_distance:int=1000) -> None:
+def annotate(refFlat_path:str|Path,out_path:str|Path,cps_path:str|Path,intron_path:str|Path,use_annotated_introns:bool=False,merge_cps:bool=False,min_intron_reads:int=2,min_intron_distance:int=50,min_intron_fraction:float=0.05,max_cps_distance:int=1000) -> None:
 	logger = logging.getLogger('__main__')
 
 	# Parse Genome
@@ -123,7 +125,7 @@ def unpack_genome(dataframe:pd.DataFrame) -> dict[str,GeneSimple]:
 		genome[gene] = GeneSimple(gene,chrom,strand,upstream,txstart,introns,txend,downstream)
 	return genome
 
-def dumpGenome(df_path:str,out_path:str) -> None:
+def dumpGenome(df_path:Path,out_path:Path) -> None:
 	logger = logging.getLogger('__main__')
 	df = pd.read_csv(df_path,sep='\t')
 	logger.debug('read dataframe')
@@ -131,6 +133,7 @@ def dumpGenome(df_path:str,out_path:str) -> None:
 	genome = unpack_genome(df)
 	logger.debug('unpacked genome')
 
+	out_path.parent.mkdir(parents=True,exist_ok=True)
 	with open(out_path,'wb') as file:
 		pickle.dump(genome,file)
 	logger.debug('done')
