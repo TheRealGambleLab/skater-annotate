@@ -50,7 +50,7 @@ class GeneInfo:
 	def addDown(self,downstream):
 		self.downstream = downstream
 
-def find_neighbor(geneList:dict[str,GeneInfo],errorGenes:dict[str,GeneInfo]) -> tuple[dict[str,GeneInfo],list[str]]:
+def find_neighbor(geneList:dict[str,GeneInfo],errorGenes:dict[str,dict[str,list]]) -> tuple[dict[str,GeneInfo],list[str]]:
 	# Preallocate lists for each chromosome and strand in the genome
 	genome_chroms = {x: {'+':{'genes':[],'start':[],'end':[]}, '-':{'genes':[],'start':[],'end':[]}} for x in [*set([g.chrom for g in geneList.values()])]}
 		
@@ -107,7 +107,7 @@ def find_neighbor(geneList:dict[str,GeneInfo],errorGenes:dict[str,GeneInfo]) -> 
 def genomeParse(refFlat):
 	genome = refFlatFile(refFlat)
 	geneList:dict[str,GeneInfo] = {} # key = gene name; value = [geneInfo,...]
-	errorGenes = {}
+	errorGenes:dict[str,dict[str,list]] = {}
 	for line in genome.refFlatLines(): # loop through all genes in refFlat
 		# Skip abnormal chromosomes
 		if '_hap' in line.chrom: continue

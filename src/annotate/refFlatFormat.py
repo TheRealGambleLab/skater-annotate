@@ -1,5 +1,5 @@
 class refFlatLine:
-    def __init__(self,line):
+    def __init__(self,line:str):
         temp = line.split("\n")[0].split("\t")
         self.gene = temp[0]
         self.name = temp[1]
@@ -14,7 +14,7 @@ class refFlatLine:
         self.exonEnds = temp[10].split(",")
 
 class refFlatFile:
-    def __init__(self,refFlatFile):
+    def __init__(self,refFlatFile:str):
         self.refFlatFile = refFlatFile
     
     def refFlatLines(self):
@@ -51,16 +51,16 @@ class refFlatFile:
                 else:
                     yield(recordList)
                     break
-            
-    def geneInfoDict(self):
-        geneInfo = dict()
+
+    def geneInfoDict(self)-> dict[str,tuple[str,str]]:
+        geneInfo:dict[str,tuple[str,str]] = dict()
         #key = gene, value = (chrom,strand)
         for line in self.refFlatLines():
             geneInfo[line.gene] = (line.chrom,line.strand)
         return geneInfo
 
-    def firstExonLength(self):
-        firstExons = dict()
+    def firstExonLength(self) -> dict[str,int]:
+        firstExons:dict[str,int] = dict()
         # key = gene, value = length of first exon
         for line in self.refFlatLines():
             if line.strand == "+":
@@ -71,8 +71,8 @@ class refFlatFile:
                 firstExons[line.gene] = length
         return(firstExons)
 
-    def lastExonLength(self):
-        lastExons = dict()
+    def lastExonLength(self) -> dict[str,int]:
+        lastExons:dict[str,int] = dict()
         # key = gene, value = length of first exon
         for line in self.refFlatLines():
             if line.strand == "+":
@@ -83,8 +83,8 @@ class refFlatFile:
                 lastExons[line.gene] = length
         return(lastExons)
 
-    def tssDict(self):
-        tss = dict()
+    def tssDict(self)-> dict[str,list[int]]:
+        tss:dict[str,set[int]] = dict()
         #key = gene, value = [sorted list of tss]
         for line in self.refFlatLines():
             if line.strand == "+":
@@ -99,6 +99,4 @@ class refFlatFile:
                 except KeyError:
                     tss[line.gene] = set()
                     tss[line.gene].add(int(line.txEnd))
-        for k,v in tss.items():
-            tss[k] = sorted(list(v))
-        return(tss)
+        return({k:sorted(list(v)) for k,v in tss.items()})

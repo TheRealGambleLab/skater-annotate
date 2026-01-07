@@ -66,14 +66,14 @@ def annotate(refFlat_path:str|Path,out_path:str|Path,cps_path:str|Path,intron_pa
 		for gene in genome.values():
 			logger.debug(gene.gene)
 			# Get all reads for the gene
-			try: reads = getReads(intron_path,gene.chrom,gene.strand,min(gene.txstart),max(gene.txend))
+			try: reads = getReads(str(intron_path),gene.chrom,gene.strand,min(gene.txstart),max(gene.txend))
 			except ValueError: 
-				try: reads = getReads(intron_path,gene.chrom[3:],gene.strand,min(gene.txstart),max(gene.txend))
+				try: reads = getReads(str(intron_path),gene.chrom[3:],gene.strand,min(gene.txstart),max(gene.txend))
 				except ValueError: continue
 			if len(reads) == 0: continue
 
 			# Find the introns
-			introns = findIntrons(intron_path,reads,min(gene.txstart),max(gene.txend),min_intron_distance,min_intron_reads,min_intron_fraction)
+			introns = findIntrons(str(intron_path),reads,min(gene.txstart),max(gene.txend),min_intron_distance,min_intron_reads,min_intron_fraction)
 			# Save introns to gene
 			if len(introns) > 0:
 				if use_annotated_introns: gene.introns = gene.introns + introns
@@ -122,7 +122,7 @@ def unpack_genome(dataframe:pd.DataFrame) -> dict[str,GeneSimple]:
 		introns = [(row['start'],row['stop']) for i,row in df[df['type'] == 'intron'].iterrows()]
 		
 		# Save information to genome
-		genome[gene] = GeneSimple(gene,chrom,strand,upstream,txstart,introns,txend,downstream)
+		genome[gene] = GeneSimple(str(gene),chrom,strand,upstream,txstart,introns,txend,downstream)
 	return genome
 
 def dumpGenome(df_path:Path,out_path:Path) -> None:
