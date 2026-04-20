@@ -2,7 +2,7 @@ import yaml
 import logging
 import argparse
 
-from annotate import dumpGenome
+from loadSkater.genome import dumpGenome
 
 from pathlib import Path 
 
