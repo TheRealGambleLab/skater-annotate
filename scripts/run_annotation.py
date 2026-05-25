@@ -16,7 +16,7 @@ def main():
 	parser.add_argument('--refFlat','-r',default=None,help='path to annotation refflat')
 	parser.add_argument('--config','-c',default=None,help='path to config file')
 	parser.add_argument('--output','-o',default=None,help='path to output tsv')
-	parser.add_argument('--cps','-c',default=None,help='path to CPS annotation file')
+	parser.add_argument('--cps',default=None,help='path to CPS annotation file')
 	parser.add_argument('--intron','-i',default=None,help='path to bed file for intron definition')
 	parser.add_argument('--use_annotated_introns',action='store_true',help='use refflat intron annotations')
 	parser.add_argument('--merge_cps',action='store_true',help='keep both refflat and cps file annotations')
