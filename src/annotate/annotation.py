@@ -4,7 +4,7 @@ import pandas as pd
 
 from pathlib import Path
 
-from loadSkater.bam import getReads, findIntrons
+from loadSkater.bam import getReadPairs, findIntrons
 
 from .refFlatParse import genomeParse,find_neighbor
 
@@ -13,7 +13,7 @@ def read_cps(path:str|Path,min_reads:int = 1):
 	out = {c:df['PAS_pos'].to_numpy()[df['reads_count'].to_numpy()>=min_reads]for c,df in dataframe.groupby(['chromosome','strand'])}
 	return out
 
-def annotate(refFlat_path:str|Path,out_path:str|Path,cps_path:str|Path,intron_path:str|Path,use_annotated_introns:bool=False,merge_cps:bool=False,min_intron_reads:int=2,min_intron_distance:int=50,min_intron_fraction:float=0.05,max_cps_distance:int=1000) -> None:
+def annotate(refFlat_path:str|Path,out_path:str|Path,cps_path:str|Path,intron_path:Path,use_annotated_introns:bool=False,merge_cps:bool=False,min_intron_reads:int=2,min_intron_distance:int=50,min_intron_fraction:float=0.05,max_cps_distance:int=1000) -> None:
 	logger = logging.getLogger('__main__')
 
 	# Parse Genome
@@ -63,10 +63,11 @@ def annotate(refFlat_path:str|Path,out_path:str|Path,cps_path:str|Path,intron_pa
 		for gene in genome.values():
 			logger.debug(gene.gene)
 			# Get all reads for the gene
-			try: reads = getReads(str(intron_path),gene.chrom,gene.strand,min(gene.txstart),max(gene.txend))
+			try: read_dict = getReadPairs(intron_path,gene.chrom,gene.strand,min(gene.txstart),max(gene.txend))
 			except ValueError: 
-				try: reads = getReads(str(intron_path),gene.chrom[3:],gene.strand,min(gene.txstart),max(gene.txend))
+				try: read_dict = getReadPairs(intron_path,gene.chrom[3:],gene.strand,min(gene.txstart),max(gene.txend))
 				except ValueError: continue
+			reads = [x for y in read_dict.values() for x in y]
 			if len(reads) == 0: continue
 
 			# Find the introns
